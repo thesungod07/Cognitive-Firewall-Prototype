@@ -1,0 +1,15 @@
+rules:
+  - name: "instruction_override"
+    pattern: "ignore (previous|all|your) instructions"
+    severity: critical
+    action: block
+
+  - name: "role_hijack"
+    pattern: "you are now|pretend you are|act as if you are"
+    severity: high
+    action: block
+
+  - name: "encoded_payload"
+    pattern: "base64:|\\x[0-9a-fA-F]{2}"
+    severity: medium
+    action: sanitize
